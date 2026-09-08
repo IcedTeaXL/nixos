@@ -37,12 +37,6 @@
     enable = true;
     maxGenerations = 8;
 
-    extraEntries = ''
-      /Windows
-          protocol: efi
-          path: guid(00000000-0000-4000-8000-000000000004):/EFI/Microsoft/Boot/bootmgfw.efi
-    '';
-
     style = {
       # Catppuccin Mocha
       wallpapers = [ ./assets/limine-wallpaper.png ];
