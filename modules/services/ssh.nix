@@ -2,6 +2,7 @@
 let
   adminKeys = [
     "ssh-ed25519 REDACTED x0lie@main"
+    "ssh-ed25519 REDACTED x0lie@laptop"
   ];
 in
 {
