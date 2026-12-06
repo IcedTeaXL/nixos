@@ -2,12 +2,13 @@
 let
   system = "x86_64-linux";
   configDir = "/home/x0lie/Projects/nixos";
+  hardware = import ../../lib/private.nix "hardware-laptop.nix";
 in
 {
   flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
     modules = [
-      ../../hardware-configurations/laptop.nix
+      (if hardware == null then { } else hardware)
       {
         # Reflects original install; do not change:
         system.stateVersion = "26.05";

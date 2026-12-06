@@ -106,7 +106,7 @@
     };
     shellAliases = {
       ls = "ls -al --color";
-      nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos";
+      nrs = "sudo nixos-rebuild switch --impure --flake ~/Projects/nixos";
       d = "docker";
       k = "kubecolor";
       t = "talosctl";

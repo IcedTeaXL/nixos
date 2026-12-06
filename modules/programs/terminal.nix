@@ -33,10 +33,7 @@
 
       programs.git = {
         enable = true;
-        settings = {
-          user.name = "IcedTeaXL";
-          user.email = "user@example.com";
-        };
+        settings.user.name = "IcedTeaXL";
       };
 
       programs.fish = {

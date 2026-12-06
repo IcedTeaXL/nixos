@@ -1,17 +1,17 @@
 { config, lib, ... }:
 let
   hosts = config.hosts;
+  privateHosts = import ../../lib/private.nix "hosts.nix";
 in
 {
   options.hosts = lib.mkOption {
     type = lib.types.attrsOf lib.types.str;
+    default = { };
   };
 
-  config.hosts = {
-    nas = "192.0.2.5";
-    main = "192.0.2.119";
-    server = "192.0.2.7";
-  };
+  # Real addresses live in private/hosts.nix, which is not published.
+  # A pure evaluation cannot read that file, so rebuild this machine with --impure.
+  config.hosts = if privateHosts == null then { } else import privateHosts;
 
   # Resolves host names into addresses; creates ip = [ name ] for each host
   config.flake.nixosModules.hosts =

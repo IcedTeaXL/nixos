@@ -2,21 +2,21 @@
 let
   system = "x86_64-linux";
   configDir = "/home/icedtea/Projects/nixos";
+  loadPrivate = import ../../lib/private.nix;
+  hardware = loadPrivate "hardware-main.nix";
+  boot = loadPrivate "boot.nix";
+  requirePrivate = name: path: if path == null then throw "Missing private/${name}. Rebuild with: sudo nixos-rebuild switch --impure --flake ~/Projects/nixos" else path;
 in
 {
   flake.nixosConfigurations.main = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
     modules = [
-      ../../hardware-configurations/main.nix
+      (requirePrivate "hardware-main.nix" hardware)
+      (requirePrivate "boot.nix" boot)
       {
         # Reflects original install; do not change:
         system.stateVersion = "26.05";
         networking.hostName = "main";
-        boot.loader.limine.extraEntries = ''
-          /Windows
-              protocol: efi
-              path: guid(00000000-0000-4000-8000-000000000004):/EFI/Microsoft/Boot/bootmgfw.efi
-        '';
       }
       self.nixosModules.pc
       self.nixosModules.base
