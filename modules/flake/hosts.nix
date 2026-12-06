@@ -8,8 +8,9 @@ in
   };
 
   config.hosts = {
-    nas = "192.0.2.2";
-    main = "192.0.2.100";
+    nas = "192.0.2.5";
+    main = "192.0.2.119";
+    server = "192.0.2.7";
   };
 
   # Resolves host names into addresses; creates ip = [ name ] for each host

@@ -5,7 +5,7 @@
     {
       programs.fish.enable = true;
 
-      users.users.x0lie = {
+      users.users.icedtea = {
         isNormalUser = true;
         extraGroups = [ "wheel" ];
         shell = pkgs.fish;

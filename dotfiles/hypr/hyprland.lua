@@ -4,7 +4,7 @@
 
 hl.on("hyprland.start", function()
   hl.exec_cmd(
-    [[xrandr --output "$(hyprctl monitors -j | jq -r '.[] | select(.description=="Samsung Electric Company LC27G7xT H4ZT400384") | .name')" --primary]]
+    [[xrandr --output "$(hyprctl monitors -j | jq -r '.[] | select(.description=="Samsung Electric Company Odyssey G61SH HNAL301050") | .name')" --primary]]
   )
 end)
 
@@ -17,7 +17,7 @@ end)
 -----------------
 
 hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
-hl.env("QT_PLUGIN_PATH", "/etc/profiles/per-user/x0lie/lib/qt-6/plugins")
+hl.env("QT_PLUGIN_PATH", "/etc/profiles/per-user/icedtea/lib/qt-6/plugins")
 
 -------------------
 -- LOOK AND FEEL --
@@ -32,12 +32,20 @@ hl.config({
     -- allow_tearing = true,
     layout = "dwindle",
     col = {
-      active_border = "rgba(CBA6F7aa)",
-      inactive_border = "rgba(313244ff)",
+      active_border = "rgba(E8B84Aaa)",
+      inactive_border = "rgba(A67B52ff)",
     },
   },
   render = {
-    direct_scanout = 2,
+    direct_scanout = 0,
+    -- SDR desktop. Fullscreen HDR surfaces flip the G61SH to PQ.
+    -- cm_enabled = true,
+    cm_auto_hdr = 0,
+    -- send_content_type = true,
+  },
+  quirks = {
+    -- 2: gamescope sees HDR as the preferred image description.
+    prefer_hdr = 2,
   },
   xwayland = {
     force_zero_scaling = true,
@@ -102,6 +110,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
+  name = "mpv-video-content",
+  match = { class = "^(mpv|jellyfin-mpv-shim|plex-mpv-shim)$" },
+  content = "video",
+})
+
+hl.window_rule({
   match = { content = "game" },
   opacity = 1,
 })
@@ -123,7 +137,7 @@ local GAME_WS_IDLE_NAME = "game"
 hl.workspace_rule({
   workspace    = tostring(GAME_WS),
   default_name = GAME_WS_IDLE_NAME,
-  monitor      = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
+  monitor      = "desc:Samsung Electric Company Odyssey G61SH HNAL301050",
   gaps_in = 0, gaps_out = 0, no_border = true, no_rounding = true,
 })
 
@@ -178,5 +192,5 @@ require("binds")
 require("dms.colors")
 -- require("dms.cursor")
 require("dms.layout")
--- require("dms.outputs")
+require("dms.outputs")
 require("dms.windowrules")

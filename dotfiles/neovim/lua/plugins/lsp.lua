@@ -49,7 +49,7 @@ return {
 
     -- Points nixd at this flake's evaluated options so completion sees real
     -- option names from nixosConfigurations.main, not just bare nixpkgs.
-    local configDir = "/home/x0lie/Projects/nixos"
+    local configDir = "/home/icedtea/Projects/nixos"
     vim.lsp.config("nixd", {
       capabilities = capabilities,
       settings = {

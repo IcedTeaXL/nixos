@@ -9,7 +9,7 @@
       ];
       nix.settings.auto-optimise-store = true;
 
-      time.timeZone = "America/New_York";
+      time.timeZone = "America/Chicago";
 
       programs.nh = {
         enable = true;

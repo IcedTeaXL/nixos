@@ -7,9 +7,18 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = {
-      options = { theme = "catppuccin-mocha" }, -- must match colorscheme.lua's flavour
-    },
+    opts = function()
+      local name = "mocha"
+      local f = io.open(vim.fn.expand("~/.config/icedtea/theme"), "r")
+      if f then
+        name = (f:read("*l") or "mocha"):gsub("%s+", "")
+        f:close()
+      end
+      local theme = name == "iced-tea" and "iced-tea" or "catppuccin-mocha"
+      return {
+        options = { theme = theme },
+      }
+    end,
   },
 
   {

@@ -3,7 +3,7 @@
   flake.nixosModules.brightness =
     { pkgs, ... }:
     {
-      users.users.x0lie.extraGroups = [ "video" ];
+      users.users.icedtea.extraGroups = [ "video" ];
       services.udev.packages = [ pkgs.brightnessctl ];
     };
 

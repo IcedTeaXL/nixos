@@ -1,7 +1,7 @@
 {
   "currentThemeName": "custom",
-  "currentThemeCategory": "registry",
-  "customThemeFile": "/home/x0lie/.config/DankMaterialShell/themes/catppuccin/theme.json",
+  "currentThemeCategory": "custom",
+  "customThemeFile": "/home/icedtea/.config/dms/themes/active/theme.json",
   "registryThemeVariants": {
     "catppuccin": {
       "dark": {
@@ -12,7 +12,7 @@
   },
   "matugenScheme": "scheme-neutral",
   "matugenTargetMonitor": "DP-2",
-  "clockFormat": "12h",
+  "clockFormat": "auto",
   "useFahrenheit": true,
   "appIdSubstitutions": [],
   "networkPreference": "ethernet",
@@ -58,7 +58,12 @@
       ],
       "centerWidgets": [
         "music",
-        "clock",
+        {
+          "id": "clock",
+          "enabled": true,
+          "clockDateOrder": "dateFirst",
+          "clockCompactMode": false
+        },
         "weather"
       ],
       "rightWidgets": [
@@ -213,5 +218,10 @@
   ],
   "dmsWindowsFloatingSeeded": [
     "hyprland"
-  ]
+  ],
+  "displaySnapToEdge": true,
+  "padHours12Hour": false,
+  "showWeekNumber": false,
+  "clockDateFormat": "dddd, MMMM d",
+  "firstDayOfWeek": 1
 }

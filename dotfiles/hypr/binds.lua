@@ -2,8 +2,8 @@
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind("SUPER + BackSpace", hl.dsp.window.close())
-hl.bind("SUPER + F", hl.dsp.window.fullscreen_state({
+hl.bind("SUPER + Delete", hl.dsp.window.close())
+hl.bind("SUPER + M", hl.dsp.window.fullscreen_state({
   internal = 2,
   client   = 0,
   action   = "toggle"
@@ -20,8 +20,10 @@ hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
 
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + U", hl.dsp.exec_cmd("nemo"))
-hl.bind("SUPER + O", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
+hl.bind("SUPER + CTRL + Return", hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
 hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify copy area"))
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("grimblast --notify copy output"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("brave-origin"))
 
 -- Workspaces --
 

@@ -3,7 +3,7 @@
   flake.nixosModules.hyprland =
     { config, ... }:
     let
-      cursor = config.home-manager.users.x0lie.home.pointerCursor;
+      cursor = config.home-manager.users.icedtea.home.pointerCursor;
     in
     {
       programs.hyprland = {
@@ -15,7 +15,7 @@
       services.displayManager.dms-greeter = {
         enable = true;
         compositor.name = "hyprland";
-        configHome = "/home/x0lie";
+        configHome = "/home/icedtea";
 
         compositor.customConfig = ''
           ${builtins.readFile ../../dotfiles/hypr/monitors.lua}

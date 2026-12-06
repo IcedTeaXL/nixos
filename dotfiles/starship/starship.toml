@@ -29,7 +29,7 @@ $cmd_duration\
 $line_break\
 $character"""
 
-palette = 'catppuccin_mocha'
+palette = 'iced_tea'
 
 [os]
 disabled = false
@@ -159,7 +159,7 @@ disabled = false
 [character]
 disabled = false
 success_symbol = '[❯](bold fg:green)'
-error_symbol = '[❯](bold fg:red)'
+error_symbol = '[❯](bold fg:danger)'
 vimcmd_symbol = '[❮](bold fg:green)'
 vimcmd_replace_one_symbol = '[❮](bold fg:lavender)'
 vimcmd_replace_symbol = '[❮](bold fg:lavender)'
@@ -200,6 +200,7 @@ surface0 = "#313244"
 base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
+danger = "#f38ba8"
 
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
@@ -228,6 +229,7 @@ surface0 = "#414559"
 base = "#303446"
 mantle = "#292c3c"
 crust = "#232634"
+danger = "#e78284"
 
 [palettes.catppuccin_latte]
 rosewater = "#dc8a78"
@@ -256,6 +258,7 @@ surface0 = "#ccd0da"
 base = "#eff1f5"
 mantle = "#e6e9ef"
 crust = "#dce0e8"
+danger = "#d20f39"
 
 [palettes.catppuccin_macchiato]
 rosewater = "#f4dbd6"
@@ -284,3 +287,33 @@ surface0 = "#363a4f"
 base = "#24273a"
 mantle = "#1e2030"
 crust = "#181926"
+danger = "#ed8796"
+
+[palettes.iced_tea]
+rosewater = "#F6E7C1"
+flamingo = "#E7C4A0"
+pink = "#E0B07A"
+mauve = "#E8B84A"
+red = "#E8A04A"
+maroon = "#C4843C"
+peach = "#E0B06A"
+yellow = "#C9A06A"
+green = "#7EB6D4"
+teal = "#7EC8C3"
+sky = "#9FCBE0"
+sapphire = "#4E86A8"
+blue = "#6BA3C4"
+lavender = "#F6E7C1"
+text = "#F3E6C8"
+subtext1 = "#D7C4A4"
+subtext0 = "#C4B49A"
+overlay2 = "#A89078"
+overlay1 = "#8A7058"
+overlay0 = "#6E5640"
+surface2 = "#5C4030"
+surface1 = "#3A2818"
+surface0 = "#2C1E14"
+base = "#1A120C"
+mantle = "#140E09"
+crust = "#2A1A08"
+danger = "#E07A5F"

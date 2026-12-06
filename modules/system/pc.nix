@@ -59,15 +59,13 @@
         }
       ];
 
-      services.scx = {
+      # LowLatency is scx_bpfland's "-m performance", the previous extraArgs.
+      services.scx-loader = {
         enable = true;
-        # scheduler = "scx_lavd";
-        # extraArgs = [ "--performance" ];
-        scheduler = "scx_bpfland";
-        extraArgs = [
-          "-m"
-          "performance"
-        ];
+        config = {
+          default_sched = "scx_bpfland";
+          default_mode = "LowLatency";
+        };
       };
 
       #################
@@ -106,7 +104,7 @@
         priority = 100;
       };
 
-      users.users.x0lie.extraGroups = [
+      users.users.icedtea.extraGroups = [
         "networkmanager"
         "input"
         "docker"

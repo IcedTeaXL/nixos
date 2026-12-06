@@ -1,7 +1,7 @@
 { inputs, self, ... }:
 let
   system = "x86_64-linux";
-  configDir = "/home/x0lie/Projects/nixos";
+  configDir = "/home/icedtea/Projects/nixos";
 in
 {
   flake.nixosConfigurations.main = inputs.nixpkgs.lib.nixosSystem {
@@ -23,10 +23,8 @@ in
       self.nixosModules.users
       self.nixosModules.ssh-server
       self.nixosModules.ssh-client
-      self.nixosModules.nfs-client
       self.nixosModules.hosts
       self.nixosModules.hyprland
-      self.nixosModules.plasma
       self.nixosModules.gaming
       self.nixosModules.brave
       inputs.home-manager.nixosModules.home-manager
@@ -36,11 +34,10 @@ in
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "backup";
         home-manager.extraSpecialArgs = { inherit configDir; };
-        home-manager.users.x0lie = {
+        home-manager.users.icedtea = {
           imports = [
             ../../home.nix
             self.homeModules.hyprland
-            self.homeModules.plasma
             self.homeModules.gaming
             self.homeModules.brave
             self.homeModules.neovim

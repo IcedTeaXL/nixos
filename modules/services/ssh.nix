@@ -1,8 +1,6 @@
 { ... }:
 let
   adminKeys = [
-    "ssh-ed25519 REDACTED x0lie@main"
-    "ssh-ed25519 REDACTED x0lie@laptop"
   ];
 in
 {
@@ -18,7 +16,7 @@ in
         };
       };
 
-      users.users.x0lie.openssh.authorizedKeys.keys = adminKeys;
+      users.users.icedtea.openssh.authorizedKeys.keys = adminKeys;
     };
 
   flake.nixosModules.ssh-client =

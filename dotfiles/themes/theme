@@ -1,0 +1,205 @@
+#!/usr/bin/env bash
+# Switch the desktop between iced tea and the current Catppuccin Mocha setup.
+set -euo pipefail
+
+REPO="${HOME}/Projects/nixos"
+HYPR="${REPO}/dotfiles/hypr"
+KITTY="${REPO}/dotfiles/kitty/kitty.conf"
+STARSHIP="${REPO}/dotfiles/starship/starship.toml"
+FASTFETCH="${REPO}/dotfiles/fastfetch/config.jsonc"
+NVIM_THEME="${HOME}/.config/icedtea/theme"
+DMS_ACTIVE="${HOME}/.config/dms/themes/active/theme.json"
+CAVA_CONFIG="${HOME}/.config/cava/config"
+STATE="${NVIM_THEME}"
+
+usage() {
+  cat <<'EOF'
+Usage: theme [iced-tea|mocha]
+
+  iced-tea   gold, brown, and ice blue
+  mocha      the Catppuccin Mocha setup that was already on this machine
+
+With no argument, prints the theme in use.
+EOF
+}
+
+current() {
+  if [[ -f "${STATE}" ]]; then
+    tr -d '[:space:]' < "${STATE}"
+  else
+    printf 'mocha'
+  fi
+}
+
+case "${1:-}" in
+  "" )
+    printf '%s\n' "$(current)"
+    exit 0
+    ;;
+  -h | --help | help )
+    usage
+    exit 0
+    ;;
+  iced-tea | icedtea | tea )
+    NAME="iced-tea"
+    DMS_SRC="${REPO}/dotfiles/dms/themes/iced-tea.json"
+    KITTY_INC="iced-tea.conf"
+    PALETTE="iced_tea"
+    LOGO1="#7EC8D4"
+    LOGO2="#E8B84A"
+    KEYS="#E0A050"
+    TITLE="#E8B84A"
+    OUTPUT="#F3E6C8"
+    SEP="#C4945A"
+    BG="1a120c"
+    ACTIVE="E8B84A"
+    INACTIVE="A67B52"
+    LOCKED="E07A5F"
+    AURORA="7EB6D4"
+    CAVA1="#E8B84A"
+    CAVA2="#C4843C"
+    CAVA3="#7EB6D4"
+    ;;
+  mocha | catppuccin )
+    NAME="mocha"
+    DMS_SRC="${REPO}/dotfiles/dms/themes/catppuccin.json"
+    KITTY_INC="Catppuccin-Mocha.conf"
+    PALETTE="catppuccin_mocha"
+    LOGO1="#89B4FA"
+    LOGO2="#CBA6F7"
+    KEYS="#CBA6F7"
+    TITLE="#CBA6F7"
+    OUTPUT="#CDD6F4"
+    SEP="#6C7086"
+    BG="1e1e2e"
+    ACTIVE="CBA6F7"
+    INACTIVE="6C7086"
+    LOCKED="F38BA8"
+    AURORA="B4BEFE"
+    CAVA1="#CBA6F7"
+    CAVA2="#89B4FA"
+    CAVA3="#94E2D5"
+    ;;
+  * )
+    usage >&2
+    exit 1
+    ;;
+esac
+
+jq -e . "${DMS_SRC}" >/dev/null
+mkdir -p "$(dirname "${DMS_ACTIVE}")" "$(dirname "${STATE}")" "$(dirname "${CAVA_CONFIG}")"
+cp "${DMS_SRC}" "${DMS_ACTIVE}"
+printf '%s\n' "${NAME}" > "${STATE}"
+
+sed -i "/# BEGIN_KITTY_THEME/,/# END_KITTY_THEME/ s|^include .*|include ${KITTY_INC}|" "${KITTY}"
+sed -i "s/^palette = .*/palette = '${PALETTE}'/" "${STARSHIP}"
+sed -i "s/background_color = 0x[0-9a-fA-F]*/background_color = 0xff${BG}/" "${HYPR}/config.lua"
+sed -i "s/active_border = \"rgba([0-9A-Fa-f][0-9A-Fa-f]*)\"/active_border = \"rgba(${ACTIVE}aa)\"/" "${HYPR}/hyprland.lua"
+sed -i "s/inactive_border = \"rgba([0-9A-Fa-f][0-9A-Fa-f]*)\"/inactive_border = \"rgba(${INACTIVE}ff)\"/" "${HYPR}/hyprland.lua"
+
+jq \
+  --arg c1 "${LOGO1}" --arg c2 "${LOGO2}" \
+  --arg keys "${KEYS}" --arg title "${TITLE}" \
+  --arg output "${OUTPUT}" --arg sep "${SEP}" \
+  '.logo.color["1"] = $c1
+   | .logo.color["2"] = $c2
+   | .display.color.keys = $keys
+   | .display.color.title = $title
+   | .display.color.output = $output
+   | .display.color.separator = $sep' \
+  "${FASTFETCH}" > "${FASTFETCH}.tmp"
+mv "${FASTFETCH}.tmp" "${FASTFETCH}"
+
+cat > "${HYPR}/dms/colors.lua" <<EOF
+-- Written by the theme switcher. DMS may regenerate this after a theme change.
+
+hl.config({
+	general = {
+		col = {
+			active_border = "rgb(${ACTIVE})",
+			inactive_border = "rgb(${INACTIVE})",
+		},
+	},
+	group = {
+		col = {
+			border_active = "rgb(${ACTIVE})",
+			border_inactive = "rgb(${INACTIVE})",
+			border_locked_active = "rgb(${LOCKED})",
+			border_locked_inactive = "rgb(${INACTIVE})",
+		},
+		groupbar = {
+			col = {
+				active = "rgb(${ACTIVE})",
+				inactive = "rgb(${INACTIVE})",
+				locked_active = "rgb(${LOCKED})",
+				locked_inactive = "rgb(${INACTIVE})",
+			},
+		},
+	},
+})
+
+local function themed(key, value)
+	local ok, current = pcall(hl.get_config, key)
+	if ok and current ~= nil then
+		hl.config({ [key] = value })
+	end
+end
+
+themed("decoration.glow.color", "rgba(${ACTIVE}ee)")
+themed("decoration.glow.color_inactive", "rgba(${INACTIVE}ee)")
+themed("decoration.blur.acrylic.tint", "rgba(${ACTIVE}14)")
+themed("decoration.blur.aurora.color1", "rgba(${ACTIVE}29)")
+themed("decoration.blur.aurora.color2", "rgba(${AURORA}7a)")
+themed("decoration.blur.fluid_jar.color", "rgba(${ACTIVE}cc)")
+EOF
+
+# Keep any existing cava sections, and replace only the color block.
+if [[ -f "${CAVA_CONFIG}" ]]; then
+  awk '
+    BEGIN { skip = 0 }
+    /^\[color\]/ { skip = 1; next }
+    /^\[/ { if (skip) skip = 0 }
+    !skip { print }
+  ' "${CAVA_CONFIG}" > "${CAVA_CONFIG}.tmp"
+else
+  : > "${CAVA_CONFIG}.tmp"
+fi
+cat >> "${CAVA_CONFIG}.tmp" <<EOF
+
+[color]
+gradient = 1
+gradient_count = 3
+gradient_color_1 = '${CAVA1}'
+gradient_color_2 = '${CAVA2}'
+gradient_color_3 = '${CAVA3}'
+EOF
+mv "${CAVA_CONFIG}.tmp" "${CAVA_CONFIG}"
+
+# settings.json is the live DMS config. Write it directly so a stopped shell
+# still comes back on this theme. `dms restart` is not used: the shell is not
+# a systemd service, and that command stops the bar without starting it again.
+SETTINGS="${REPO}/dotfiles/dms/settings.json"
+jq --arg path "${DMS_ACTIVE}" \
+  '.currentThemeName = "custom"
+   | .currentThemeCategory = "custom"
+   | .customThemeFile = $path' \
+  "${SETTINGS}" > "${SETTINGS}.tmp"
+mv "${SETTINGS}.tmp" "${SETTINGS}"
+
+if pgrep -f "dms run --session" >/dev/null 2>&1; then
+  dms ipc call settings set customThemeFile "${DMS_ACTIVE}" >/dev/null 2>&1 || true
+  dms ipc call settings set currentThemeName custom >/dev/null 2>&1 || true
+  dms ipc call settings set currentThemeCategory custom >/dev/null 2>&1 || true
+else
+  setsid -f dms run --session >"${HOME}/.config/icedtea/dms.log" 2>&1 < /dev/null
+fi
+
+if command -v hyprctl >/dev/null 2>&1; then
+  hyprctl reload >/dev/null 2>&1 || true
+fi
+
+if pgrep -x kitty >/dev/null 2>&1; then
+  pkill -SIGUSR1 -x kitty >/dev/null 2>&1 || true
+fi
+
+printf 'theme: %s\n' "${NAME}"

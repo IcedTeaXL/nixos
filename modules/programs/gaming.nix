@@ -11,6 +11,10 @@
         };
       };
     };
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
   };
 
   flake.homeModules.gaming =
@@ -22,6 +26,10 @@
         prismlauncher
         protonplus
         xrandr
+        wineWow64Packages.staging
+        winetricks
+        lutris
+        wowup-cf
       ];
 
       xdg.configFile."MangoHud/MangoHud.conf".text = ''
@@ -33,7 +41,7 @@
         dynamic_frame_timing
         fps_metrics=avg,0.01,0.001
         toggle_logging=Shift_L+F2
-        output_folder=/home/x0lie/mangologs
+        output_folder=/home/icedtea/mangologs
       '';
     };
 }

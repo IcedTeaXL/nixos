@@ -1,11 +1,18 @@
---Samsung
+-- Samsung Odyssey G61SH. HDR10 / BT.2020, peak ~400 nits from EDID.
+-- dms/outputs.lua is loaded later and wins for DP-1; keep this in sync so a
+-- port change still lands on 10-bit HDR.
 hl.monitor({
-  output   = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
-  mode     = "2560x1440@239.96",
-  position = "0x0",
-  scale    = 1,
-  vrr      = 1,
-  bitdepth = 10,
+  output             = "desc:Samsung Electric Company Odyssey G61SH HNAL301050",
+  mode               = "2560x1440@239.76",
+  position           = "1920x0",
+  scale              = 1,
+  vrr                = 1,
+  bitdepth           = 10,
+  cm                 = "hdr",
+  -- supports_hdr       = 1,
+  -- supports_wide_color = 1,
+  max_luminance      = 400,
+  max_avg_luminance  = 200,
 })
 
 --Acer
@@ -36,6 +43,6 @@ hl.monitor({
 
 hl.config({
   cursor = {
-    default_monitor = "desc:Samsung Electric Company LC27G7xT H4ZT400384",
+    default_monitor = "desc:Samsung Electric Company Odyssey G61SH HNAL301050",
   },
 })

@@ -1,14 +1,15 @@
 { config, pkgs, configDir, ... }:
 
 {
-  home.username = "x0lie";
-  home.homeDirectory = "/home/x0lie";
+  home.username = "icedtea";
+  home.homeDirectory = "/home/icedtea";
   home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
     adw-gtk3
     awscli2
     claude-code
+    discord
     direnv
     dnsutils
     efibootmgr
@@ -18,8 +19,12 @@
     git
     go-task
     grimblast
+    grok-build
     hyprpicker
+    jellyfin-desktop
+    jellyfin-mpv-shim
     jq
+    mpv
     kitty
     kubecolor
     kubectl
@@ -28,7 +33,9 @@
     nixd
     nixfmt
     openbao
+    plezy
     plex-desktop
+    plex-mpv-shim
     qtengine
     sops
     spotify
@@ -91,6 +98,12 @@
       set -g fish_greeting
       fastfetch
     '';
+    functions.theme = {
+      description = "Switch between the iced tea and Catppuccin Mocha themes";
+      body = ''
+        ~/Projects/nixos/dotfiles/themes/theme $argv
+      '';
+    };
     shellAliases = {
       ls = "ls -al --color";
       nrs = "sudo nixos-rebuild switch --flake ~/Projects/nixos";
@@ -100,7 +113,6 @@
       dcud = "docker compose up -d";
       dcd = "docker compose down";
       windows = "sudo efibootmgr -n 0000 && sudo reboot";
-      dbpt = "cd ~/Projects/pia-tun && docker buildx build --load -t x0lie/pia-tun:local . && cd ../testing && docker compose up -d --remove-orphans && docker logs pia-tun -f";
     };
   };
 
@@ -123,8 +135,43 @@
   home.file.".config/kitty".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/kitty";
 
+  home.file.".config/fastfetch".source =
+    config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/fastfetch";
+
   home.file."Projects/.editorconfig".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/editorconfig";
+
+  # The shims give mpv its own window, so the G61SH can take PQ.
+  # jellyfin-desktop and plex-desktop embed playback in a Qt surface and stay SDR.
+  # Playback has to be fullscreen before Hyprland switches the output.
+  # plex-mpv-shim already sets fullscreen in conf.json.
+  xdg.configFile."jellyfin-mpv-shim/mpv.conf".text = ''
+    vo=gpu-next
+    gpu-api=vulkan
+    gpu-context=waylandvk
+    hwdec=auto-safe
+    target-colorspace-hint=yes
+    target-colorspace-hint-mode=source
+  '';
+
+  # Shim reads this file, not ~/.config/mpv/mpv.conf.
+  xdg.configFile."plex-mpv-shim/mpv.conf".text = ''
+    vo=gpu-next
+    gpu-api=vulkan
+    gpu-context=waylandvk
+    hwdec=auto-safe
+    target-colorspace-hint=yes
+    target-colorspace-hint-mode=source
+  '';
+
+  xdg.configFile."mpv/mpv.conf".text = ''
+    vo=gpu-next
+    gpu-api=vulkan
+    gpu-context=waylandvk
+    hwdec=auto-safe
+    target-colorspace-hint=yes
+    target-colorspace-hint-mode=source
+  '';
 
   xdg.configFile."starship.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/dotfiles/starship/starship.toml";
