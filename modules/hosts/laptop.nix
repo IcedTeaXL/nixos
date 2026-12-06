@@ -1,7 +1,7 @@
 { inputs, self, ... }:
 let
   system = "x86_64-linux";
-  configDir = "/home/x0lie/Projects/nixos";
+  configDir = "/home/icedtea/Projects/nixos";
   hardware = import ../../lib/private.nix "hardware-laptop.nix";
 in
 {
