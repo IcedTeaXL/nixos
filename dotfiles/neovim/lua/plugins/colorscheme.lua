@@ -35,6 +35,7 @@ return {
       which_key = true,
       aerial = true,
       treesitter = true,
+      render_markdown = true,
     },
     styles = {
       conditionals = {}

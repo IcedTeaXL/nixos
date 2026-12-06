@@ -146,6 +146,13 @@ function M.apply()
   hi("@punctuation", { fg = c.dim })
   hi("@markup.heading", { fg = c.gold, bold = true })
   hi("@markup.link", { fg = c.blue })
+
+  -- highlight clear wipes plugin groups. Let them repaint after this theme applies.
+  if not vim.g.icedtea_applying_colors then
+    vim.g.icedtea_applying_colors = true
+    vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "iced-tea" })
+    vim.g.icedtea_applying_colors = false
+  end
 end
 
 return M
