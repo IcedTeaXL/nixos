@@ -22,7 +22,7 @@
           stylua
           tree-sitter
         ]
-        ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+        ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
           wl-clipboard
         ];
 

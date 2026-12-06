@@ -23,10 +23,10 @@
         nerd-fonts.jetbrains-mono
       ];
 
-      fonts.fontconfig.enable = pkgs.stdenv.isLinux;
+      fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
 
       # macOS apps do not see fonts that live only in the Nix store.
-      home.file = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+      home.file = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         "Library/Fonts/JetBrainsMonoNerdFont".source =
           "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono";
       };
@@ -45,7 +45,7 @@
           set -g fish_greeting
           fastfetch
         '';
-        shellAliases.ls = if pkgs.stdenv.isDarwin then "ls -alG" else "ls -al --color";
+        shellAliases.ls = if pkgs.stdenv.hostPlatform.isDarwin then "ls -alG" else "ls -al --color";
       };
 
       programs.starship = {
