@@ -27,6 +27,7 @@ in
       self.nixosModules.hyprland
       self.nixosModules.gaming
       self.nixosModules.brave
+      self.nixosModules.ollama
       inputs.home-manager.nixosModules.home-manager
       {
         environment.systemPackages = [ inputs.home-manager.packages.${system}.home-manager ];
