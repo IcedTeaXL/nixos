@@ -42,7 +42,10 @@
     {
       programs.brave-origin = {
         enable = true;
-        extensions = [ "nngceckbapebfimnlniiiahkandclblb" ]; # Bitwarden
+        extensions = [
+          "ghmbeldphafepmbegfdlkpapadhbakde" # ProtonPass
+          "jplgfhpmjnbigmhklmmbgecoobifkmpa" # ProtonVPN
+          ];
       };
     };
 }

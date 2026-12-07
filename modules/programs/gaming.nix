@@ -26,10 +26,11 @@
         prismlauncher
         protonplus
         xrandr
+        wowup-cf
         wineWow64Packages.staging
         winetricks
         lutris
-        wowup-cf
+
       ];
 
       xdg.configFile."MangoHud/MangoHud.conf".text = ''

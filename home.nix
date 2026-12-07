@@ -1,4 +1,9 @@
-{ config, pkgs, configDir, ... }:
+{
+  config,
+  pkgs,
+  configDir,
+  ...
+}:
 
 {
   home.username = "icedtea";
@@ -9,42 +14,46 @@
     adw-gtk3
     awscli2
     claude-code
-    discord
+    # 1.0.171 only resolves discord_desktop_core when build_info.json names
+    # localModulesRoot. The Nix layout has no app-<version> directory, so the
+    # updater never registers that module and startup dies with
+    # "Cannot find module 'discord_desktop_core'".
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          ${jq}/bin/jq --arg root "$out/opt/Discord/modules" \
+            '.disableUpdater = true | .localModulesRoot = $root' \
+            "$out/opt/Discord/resources/build_info.json" > "$out/opt/Discord/resources/build_info.json.new"
+          mv "$out/opt/Discord/resources/build_info.json.new" "$out/opt/Discord/resources/build_info.json"
+        '';
+      });
+    })
     direnv
     dnsutils
     efibootmgr
     fastfetch
-    fluxcd
     gh
     git
     go-task
     grimblast
     grok-build
     hyprpicker
-    jellyfin-desktop
-    jellyfin-mpv-shim
     jq
     mpv
     kitty
-    kubecolor
-    kubectl
+    lmstudio
     nemo
     nerd-fonts.jetbrains-mono
     nixd
     nixfmt
     openbao
     plezy
-    plex-desktop
-    plex-mpv-shim
     qtengine
     sops
     spotify
     talhelper
-    talosctl
     tcpdump
-    terraform
     tree
-    vesktop
     vlc
     wget
     wireguard-tools
@@ -73,7 +82,8 @@
                 "expr" = "(builtins.getFlake \"${configDir}\").nixosConfigurations.main.options";
               };
               "home-manager" = {
-                "expr" = "(builtins.getFlake \"${configDir}\").nixosConfigurations.main.options.home-manager.users.type.getSubOptions []";
+                "expr" =
+                  "(builtins.getFlake \"${configDir}\").nixosConfigurations.main.options.home-manager.users.type.getSubOptions []";
               };
             };
           };
@@ -104,6 +114,46 @@
         ~/Projects/nixos/dotfiles/themes/theme $argv
       '';
     };
+    functions.loadcard = {
+      description = "Load the local coding model onto the GPU";
+      body = ''
+        set -l ollama (command -v ollama)
+        if test -z "$ollama"
+            set ollama $HOME/.local/share/ollama/pkg/bin/ollama
+        end
+        systemctl --user start ollama.service 2>/dev/null
+        for i in (seq 30)
+            if curl -sf http://127.0.0.1:11434/api/tags >/dev/null
+                break
+            end
+            sleep 0.2
+        end
+        if not curl -sf http://127.0.0.1:11434/api/tags >/dev/null
+            echo "Ollama is not running"
+            return 1
+        end
+        echo "Loading gpt-oss:20b onto the GPU..."
+        if not curl -sf http://127.0.0.1:11434/api/chat \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"gpt-oss:20b","stream":false,"think":false,"keep_alive":"30m","options":{"num_predict":1},"messages":[{"role":"user","content":"ok"}]}' \
+            >/dev/null
+            echo "Could not load gpt-oss:20b"
+            return 1
+        end
+        $ollama ps
+      '';
+    };
+    functions.unloadcard = {
+      description = "Unload the local coding model from the GPU";
+      body = ''
+        set -l ollama (command -v ollama)
+        if test -z "$ollama"
+            set ollama $HOME/.local/share/ollama/pkg/bin/ollama
+        end
+        $ollama stop gpt-oss:20b
+        $ollama ps
+      '';
+    };
     shellAliases = {
       ls = "ls -al --color";
       nrs = "sudo nixos-rebuild switch --impure --flake ~/Projects/nixos";
@@ -113,6 +163,8 @@
       dcud = "docker compose up -d";
       dcd = "docker compose down";
       windows = "sudo efibootmgr -n 0000 && sudo reboot";
+      crosshairon = "crosshair on";
+      crosshairoff = "crosshair off";
     };
   };
 

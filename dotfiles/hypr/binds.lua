@@ -24,6 +24,7 @@ hl.bind("SUPER + CTRL + Return", hl.dsp.exec_cmd("dms ipc call spotlight toggle"
 hl.bind("Print", hl.dsp.exec_cmd("grimblast --notify copy area"))
 hl.bind("SUPER + Print", hl.dsp.exec_cmd("grimblast --notify copy output"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave-origin"))
+hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("crosshair toggle"))
 
 -- Workspaces --
 

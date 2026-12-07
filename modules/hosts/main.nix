@@ -5,7 +5,12 @@ let
   loadPrivate = import ../../lib/private.nix;
   hardware = loadPrivate "hardware-main.nix";
   boot = loadPrivate "boot.nix";
-  requirePrivate = name: path: if path == null then throw "Missing private/${name}. Rebuild with: sudo nixos-rebuild switch --impure --flake ~/Projects/nixos" else path;
+  requirePrivate =
+    name: path:
+    if path == null then
+      throw "Missing private/${name}. Rebuild with: sudo nixos-rebuild switch --impure --flake ~/Projects/nixos"
+    else
+      path;
 in
 {
   flake.nixosConfigurations.main = inputs.nixpkgs.lib.nixosSystem {
@@ -40,6 +45,7 @@ in
             ../../home.nix
             self.homeModules.hyprland
             self.homeModules.gaming
+            self.homeModules.crosshair
             self.homeModules.brave
             self.homeModules.neovim
             inputs.nix-index-database.homeModules.default

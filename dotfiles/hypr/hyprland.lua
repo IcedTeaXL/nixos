@@ -126,6 +126,14 @@ hl.window_rule({
   float = true
 })
 
+-- Small center crosshair. No blur, or the transparent surface turns into a frosted box.
+hl.layer_rule({
+  name = "crosshair-plain",
+  match = { namespace = "^icedtea-crosshair$" },
+  blur = false,
+  no_anim = true,
+})
+
 --------------------
 -- GAME WORKSPACE --
 --------------------
