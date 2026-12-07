@@ -21,7 +21,16 @@ in
           home.username = "tank";
           home.homeDirectory = "/Users/tank";
           home.stateVersion = "26.05";
-          programs.fish.shellAliases.hms = "home-manager switch --flake ~/Projects/nixos#mac";
+          programs.fish.shellAliases = {
+            hms = "home-manager switch --flake ~/Projects/nixos#mac";
+            # The old command name. The package only installs nvim.
+            neovim = "nvim";
+          };
+          # Kitty starts this Fish directly. That skips ~/.zshrc, and a GUI
+          # app does not get Nix's PATH, so nvim, grok, and fastfetch were missing.
+          programs.fish.shellInit = ''
+            fish_add_path --prepend --move $HOME/.grok/bin $HOME/.local/bin $HOME/.nix-profile/bin /nix/var/nix/profiles/default/bin
+          '';
         }
       )
     ];
