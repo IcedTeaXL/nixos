@@ -1,5 +1,5 @@
 # On a non-NixOS Linux machine, after Nix is installed and this repo is at ~/Projects/nixos:
-#   nix run home-manager/master -- switch -b backup --flake ~/Projects/nixos#standalone
+#   nix run home-manager/master -- switch -b backup --impure --flake ~/Projects/nixos#standalone
 # Later:
 #   hms
 { inputs, self, ... }:
@@ -25,7 +25,7 @@ in
           home.homeDirectory = "/home/icedtea";
           home.stateVersion = "26.05";
           programs.fish.shellAliases = {
-            hms = "home-manager switch --flake ~/Projects/nixos#standalone";
+            hms = "home-manager switch --impure --flake ~/Projects/nixos#standalone";
             d = "docker";
             dcud = "docker compose up -d";
             dcd = "docker compose down";
